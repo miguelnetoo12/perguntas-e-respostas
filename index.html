@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volta ao Brasil — Corrida pelas Capitais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= CONFIGURAÇÃO ================= -->
+<section id="setup" class="screen active">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Volta ao <span>Brasil</span></h1>
+        <p>As equipes viajam pelas capitais do Brasil num tabuleiro em forma de mapa. Acertou a pergunta? Joga o dado e anda. No caminho tem <b>Sorte ou Revés</b>, e cada capital vira um carimbo no passaporte. Quem chegar primeiro a <b>Brasília</b> vence!</p>
+      </div>
+      <div class="stamp-big" aria-hidden="true">VOLTA AO<br>BRASIL<br>★</div>
+    </div>
+    <div class="setup-grid">
+      <div class="card">
+        <h2 style="font-size:24px;margin-bottom:14px">Equipes <span class="muted" id="tCount" style="font-family:Rubik;font-size:15px;font-weight:700"></span></h2>
+        <div id="teamList"></div>
+        <button class="btn" id="addTeam" style="background:var(--paper)">+ Adicionar equipe</button>
+      </div>
+      <div class="card">
+        <div class="field">
+          <label>Tamanho da viagem</label>
+          <div class="seg" id="routeSeg"><button data-v="curta">Curta · 12 capitais</button><button data-v="media">Média · 18</button><button data-v="completa">Completa · 27</button></div>
+        </div>
+        <div class="field">
+          <label>Tipos de pergunta</label>
+          <div class="chips" id="catChips"></div>
+        </div>
+        <div class="field">
+          <label>Tempo para responder</label>
+          <div class="seg" id="timeSeg"><button data-v="20">20 s</button><button data-v="30">30 s</button><button data-v="45">45 s</button><button data-v="0">Sem tempo</button></div>
+        </div>
+        <div class="field" id="customField">
+          <label for="custom">✏️ Minhas perguntas</label>
+          <textarea id="custom" spellcheck="false"></textarea>
+          <div class="hint">Uma por linha: <b>pergunta ; certa ; errada ; errada ; errada</b>. Só são usadas se a categoria "Minhas perguntas" estiver marcada.</div>
+        </div>
+      </div>
+    </div>
+    <div class="start-row">
+      <button class="btn gold big" id="startBtn">🧳 Começar a viagem</button>
+      <span class="err" id="setupErr" role="alert"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOGO ================= -->
+<section id="game" class="screen">
+  <div class="topbar">
+    <div class="logo">Volta ao <span>Brasil</span></div>
+    <div class="sp"></div>
+    <button class="btn ghost" id="soundBtn"></button>
+    <button class="btn ghost" id="fsBtn">⛶ Tela cheia</button>
+    <button class="btn ghost" id="quitBtn">Encerrar</button>
+  </div>
+  <div class="layout">
+    <div class="mapbox" id="mapbox"></div>
+    <div class="side">
+      <div class="card" id="turnCard"></div>
+      <div class="card"><div class="eyebrow" style="margin-bottom:8px">Equipes</div><div class="teams" id="teams"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section id="final" class="screen">
+  <div class="wrap">
+    <div class="final-hero" id="finalHero"></div>
+    <div class="passports" id="passports"></div>
+    <div class="final-actions">
+      <button class="btn gold big" id="againBtn">Jogar de novo</button>
+      <button class="btn" id="cfgBtn">Mudar equipes ou perguntas</button>
+    </div>
+  </div>
+</section>
+
+<canvas id="confetti"></canvas>
+
+<script src="dados.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
